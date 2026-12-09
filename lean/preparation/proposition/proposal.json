@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every qubit count $N\\in\\mathbb N$. Every state $\\psi$",
+      "id": "qubit-domain",
+      "lean_fragment": "abbrev DescampsQubitState (N : ℕ) := (Fin N → Fin 2) → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_{\\theta,\\varphi}&=\\cos\\theta\\,Z+\\sin\\theta(\\cos\\varphi\\,X+\\sin\\varphi\\,Y),\\\\\\mathcal B&=\\{I_2\\}\\cup\\{A_{\\theta,\\varphi}:\\theta,\\varphi\\in\\mathbb R\\}",
+      "id": "binary-operators",
+      "lean_fragment": "noncomputable def descampsBinaryOp (θ φ : ℝ) : DescampsQubitMatrix :=\n  (Real.cos θ : ℂ) • descampsQubitZ +\n    (Real.sin θ : ℂ) • ((Real.cos φ : ℂ) • descampsQubitX + (Real.sin φ : ℂ) • descampsQubitY)\n\nnoncomputable def descampsBinarySet : Set DescampsQubitMatrix :=\n  {A | (∃ θ φ, A = descampsBinaryOp θ φ) ∨ A = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal P&=\\{1,-1,i,-i\\}\\cdot\\{I_2,X,Y,Z\\}.",
+      "id": "phased-pauli-set",
+      "lean_fragment": "noncomputable def descampsPauliSet : Set DescampsQubitMatrix :=\n  {A | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ),\n    A = c • (1 : DescampsQubitMatrix) ∨ A = c • descampsQubitX ∨\n      A = c • descampsQubitY ∨ A = c • descampsQubitZ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "stabilizes a nonzero vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$ if some finite list of operators $O_a=\\bigotimes_{j=1}^N M_{a,j}$ with $M_{a,j}\\in\\mathcal S$ has common $+1$ eigenspace exactly $\\mathbb C\\psi$.",
+      "id": "joint-fixed-line",
+      "lean_fragment": "  ψ ≠ 0 ∧ ∃ (k : ℕ) (O : Fin k → Fin N → DescampsQubitMatrix), (∀ a i, O a i ∈ S) ∧\n    ∀ w, (∀ a, descampsTensorOp (O a) *ᵥ w = w) ↔ ∃ c : ℂ, w = c • ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local unitary equivalence means $\\psi=(U_1\\otimes\\cdots\\otimes U_N)\\phi$ with $U_j\\in U(2)$ for all $j$.",
+      "id": "local-unitaries",
+      "lean_fragment": "  ∃ U : Fin N → DescampsQubitMatrix, (∀ i, U i ∈ Matrix.unitaryGroup (Fin 2) ℂ) ∧\n    ψ = descampsTensorOp U *ᵥ φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every state $\\psi$ stabilized by the identity and binary observables on the Bloch sphere is locally unitarily equivalent to a standard Pauli stabilizer state $\\phi$ on the same $N$ qubits.",
+      "id": "conjecture-direction",
+      "lean_fragment": "  ∀ (N : ℕ) (ψ : DescampsQubitState N), DescampsStabilizedBy descampsBinarySet ψ →\n    ∃ φ, DescampsStabilizedBy descampsPauliSet φ ∧ DescampsLocallyEquivalent ψ φ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the finite tensor-product stabilization condition and the local-unitary relation. A TrureTuring declaration proves the negative direction using a six-qubit state.",
+      "credit": "Éloi Descamps and Borivoje Dakić posed Conjecture 1 in § IV.B.4 of arXiv:2309.09815v1 in 2023. The cited six-qubit refutation is by TrureTuring contributors.",
+      "motivation": "The authors found Pauli local-unitary representatives in their two- and three-qubit analysis. The conjecture asks whether binary observables with identity factors produce any additional local-unitary classes at arbitrary qubit count.",
+      "statement": "Prove or disprove the following statement for every qubit count $N\\in\\mathbb N$. Every state $\\psi$ stabilized by the identity and binary observables on the Bloch sphere is locally unitarily equivalent to a standard Pauli stabilizer state $\\phi$ on the same $N$ qubits.",
+      "title": "Descamps–Dakić Conjecture 1 on binary and Pauli stabilizer states"
+    },
+    "zh": {
+      "contribution": "形式化目标固定有限个张量积算符的唯一稳定条件以及局部酉等价关系。固定的 TrureTuring 声明以六量子比特态否证该全称命题。",
+      "credit": "Éloi Descamps 与 Borivoje Dakić 在 2023 年预印本 arXiv:2309.09815v1 第 IV.B.4 节提出猜想 1。所引六量子比特否证归功于 TrureTuring 贡献者。",
+      "motivation": "作者在二、三量子比特的情形发现，二值可观测量与恒等算符所稳定的态都有局部酉等价的泡利稳定态。猜想问这一结论能否推广到任意量子比特数。",
+      "statement": "证明或否证下列命题。对任意量子比特数 $N\\in\\mathbb N$，每个由恒等算符与布洛赫球上的二值可观测量所稳定的态 $\\psi$，都局部酉等价于同样由 $N$ 个量子比特组成的某个标准泡利稳定态 $\\phi$。",
+      "title": "Descamps–Dakić 关于二值算符稳定态与泡利稳定态局部等价性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225419-9923-DescampsBinaryStabilizerLocalEquivalence",
+  "review_scope": {
+    "boundary_cases": "For zero qubits the empty product acts as the identity on a one-dimensional space and φ can equal ψ. For positive qubit counts an empty stabilizer list cannot isolate a line. Simultaneous nonzero rescaling preserves the two stabilized lines and the local equality.",
+    "correspondence": {
+      "conclusion": "There exists a state of the same qubit count stabilized by phased Pauli tensor products, with a tensor product of one-qubit unitaries carrying it to the given state.",
+      "correspondence": "The finite basis and componentwise product encode the tensor space and operator. Stabilization uses a biconditional for the common fixed line, and the local-unitary predicate uses the paper’s orientation.",
+      "definitions": "Section II defines unique joint +1 stabilization and the phased Pauli set in Eq. (2). Section IV defines local-unitary equivalence, and § IV.A Eq. (6) defines the full Bloch-sphere observable.",
+      "hypotheses": "For each finite qubit count, a nonzero state spans the common +1 eigenspace of a finite family of tensor products with independently chosen binary or identity factors.",
+      "reviewer": "site-review-jfKJsQiq005wkvLOgBI70OYD5WEEvLxraaeq6n2HGK8",
+      "scope": "This is the forward qubit implication for the full Bloch sphere with identity. The narrower XZ-plane implication, the reverse representability question, and qudit analogues are outside its scope.",
+      "source_statement": "The complete statement is § IV.B.4, Conjecture 1, p. 5, of the 2023 arXiv v1. The conclusion on p. 6 restates its application to any number of qubits."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrices, finite products, complex scalars, real trigonometric functions and unitary groups. The later refutation is a separate citation.",
+    "domains": "N and the finite list length range over natural numbers. States have complex coefficients indexed by bit strings, the angles are real, and the local matrices are complex two-by-two matrices.",
+    "nonvacuity": "For every positive qubit count the single-site Z operators, each with identity on every other site, isolate the all-zero bit string and belong to both stabilization settings.",
+    "preparer": "site-publication-5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
+    "reviewer": "site-review-jfKJsQiq005wkvLOgBI70OYD5WEEvLxraaeq6n2HGK8",
+    "source_sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb",
+    "target_digest": "2c8e0d82100fb20294beb80ad209c3a418c676fd10f615973c2f9b3089f324a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Éloi Descamps",
+      "Borivoje Dakić"
+    ],
+    "locator": "§ IV.B.4, Conjecture 1, printed p. 5 (PDF p. 5).",
+    "path": "README.md",
+    "prior_credit": "Descamps and Dakić analyze the two- and three-qubit cases in §§ IV.B.2–3 and pose the unrestricted conjecture in § IV.B.4. The cited TrureTuring declaration refutes the unrestricted conjecture with a six-qubit counterexample.",
+    "revision": "5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
+    "sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb"
+  },
+  "source_digest": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb",
+  "sources": {
+    "README.md": {
+      "sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\nabbrev DescampsQubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev DescampsQubitState (N : ℕ) := (Fin N → Fin 2) → ℂ\n\ndef descampsQubitX : DescampsQubitMatrix := !![0, 1; 1, 0]\n\ndef descampsQubitZ : DescampsQubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def descampsQubitY : DescampsQubitMatrix :=\n  Complex.I • (descampsQubitX * descampsQubitZ)\n\n/-- The binary observable on the Bloch sphere with angles θ and φ. -/\nnoncomputable def descampsBinaryOp (θ φ : ℝ) : DescampsQubitMatrix :=\n  (Real.cos θ : ℂ) • descampsQubitZ +\n    (Real.sin θ : ℂ) • ((Real.cos φ : ℂ) • descampsQubitX + (Real.sin φ : ℂ) • descampsQubitY)\n\nnoncomputable def descampsBinarySet : Set DescampsQubitMatrix :=\n  {A | (∃ θ φ, A = descampsBinaryOp θ φ) ∨ A = 1}\n\n/-- The identity and the three Pauli matrices with phases in {1, -1, i, -i}. -/\nnoncomputable def descampsPauliSet : Set DescampsQubitMatrix :=\n  {A | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ),\n    A = c • (1 : DescampsQubitMatrix) ∨ A = c • descampsQubitX ∨\n      A = c • descampsQubitY ∨ A = c • descampsQubitZ}\n\n/-- The tensor product in the computational basis. -/\ndef descampsTensorOp {N : ℕ} (M : Fin N → DescampsQubitMatrix) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, M i (x i) (y i)\n\n/-- The common +1 eigenspace of the chosen tensor products is the line spanned by ψ. -/\ndef DescampsStabilizedBy {N : ℕ} (S : Set DescampsQubitMatrix) (ψ : DescampsQubitState N) :\n    Prop :=\n  ψ ≠ 0 ∧ ∃ (k : ℕ) (O : Fin k → Fin N → DescampsQubitMatrix), (∀ a i, O a i ∈ S) ∧\n    ∀ w, (∀ a, descampsTensorOp (O a) *ᵥ w = w) ↔ ∃ c : ℂ, w = c • ψ\n\n/-- A tensor product of single-qubit unitaries maps φ to ψ. -/\ndef DescampsLocallyEquivalent {N : ℕ} (ψ φ : DescampsQubitState N) : Prop :=\n  ∃ U : Fin N → DescampsQubitMatrix, (∀ i, U i ∈ Matrix.unitaryGroup (Fin 2) ℂ) ∧\n    ψ = descampsTensorOp U *ᵥ φ\n\n/-- Descamps and Dakić, arXiv:2309.09815v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : DescampsQubitState N), DescampsStabilizedBy descampsBinarySet ψ →\n    ∃ φ, DescampsStabilizedBy descampsPauliSet φ ∧ DescampsLocallyEquivalent ψ φ\n",
+    "state": "preparing",
+    "target_digest": "2c8e0d82100fb20294beb80ad209c3a418c676fd10f615973c2f9b3089f324a2"
+  },
+  "target_id": "proposition"
+}
