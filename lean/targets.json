@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225419-9923-DescampsBinaryStabilizerLocalEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following statement for every qubit count $N\\in\\mathbb N$. Every state $\\psi$ stabilized by the identity and binary observables on the Bloch sphere is locally unitarily equivalent to a standard Pauli stabilizer state $\\phi$ on the same $N$ qubits.",
+          "title": "Descamps–Dakić Conjecture 1 on binary and Pauli stabilizer states",
+          "value": "The conjecture asks whether tensor products of binary observables with identity factors can single out any qubit state outside the local-unitary classes of Pauli stabilizer states."
+        },
+        "zh": {
+          "statement": "证明或否证下列命题。对任意量子比特数 $N\\in\\mathbb N$，每个由恒等算符与布洛赫球上的二值可观测量所稳定的态 $\\psi$，都局部酉等价于同样由 $N$ 个量子比特组成的某个标准泡利稳定态 $\\phi$。",
+          "title": "Descamps–Dakić 关于二值算符稳定态与泡利稳定态局部等价性的猜想 1",
+          "value": "该猜想考察由二值可观测量与恒等算符组成的张量积，能否唯一稳定一个超出泡利稳定态局部酉等价类的量子比特态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Éloi Descamps",
+          "Borivoje Dakić"
+        ],
+        "locator": "§ IV.B.4, Conjecture 1, printed p. 5 (PDF p. 5).",
+        "path": "README.md",
+        "prior_credit": "Descamps and Dakić analyze the two- and three-qubit cases in §§ IV.B.2–3 and pose the unrestricted conjecture in § IV.B.4. The cited TrureTuring declaration refutes the unrestricted conjecture with a six-qubit counterexample.",
+        "revision": "5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
+        "sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb"
+      },
+      "state": "preparing",
+      "target_digest": "2c8e0d82100fb20294beb80ad209c3a418c676fd10f615973c2f9b3089f324a2"
+    }
+  }
 }
