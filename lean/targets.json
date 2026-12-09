@@ -24,6 +24,30 @@
           "value": "该猜想考察由二值可观测量与恒等算符组成的张量积，能否唯一稳定一个超出泡利稳定态局部酉等价类的量子比特态。"
         }
       },
+      "review": {
+        "boundary_cases": "For zero qubits the empty product acts as the identity on a one-dimensional space and φ can equal ψ. For positive qubit counts an empty stabilizer list cannot isolate a line. Simultaneous nonzero rescaling preserves the two stabilized lines and the local equality.",
+        "correspondence": {
+          "conclusion": "There exists a state of the same qubit count stabilized by phased Pauli tensor products, with a tensor product of one-qubit unitaries carrying it to the given state.",
+          "correspondence": "The finite basis and componentwise product encode the tensor space and operator. Stabilization uses a biconditional for the common fixed line, and the local-unitary predicate uses the paper’s orientation.",
+          "definitions": "Section II defines unique joint +1 stabilization and the phased Pauli set in Eq. (2). Section IV defines local-unitary equivalence, and § IV.A Eq. (6) defines the full Bloch-sphere observable.",
+          "hypotheses": "For each finite qubit count, a nonzero state spans the common +1 eigenspace of a finite family of tensor products with independently chosen binary or identity factors.",
+          "reviewer": "site-review-jfKJsQiq005wkvLOgBI70OYD5WEEvLxraaeq6n2HGK8",
+          "scope": "This is the forward qubit implication for the full Bloch sphere with identity. The narrower XZ-plane implication, the reverse representability question, and qudit analogues are outside its scope.",
+          "source_statement": "The complete statement is § IV.B.4, Conjecture 1, p. 5, of the 2023 arXiv v1. The conclusion on p. 6 restates its application to any number of qubits."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrices, finite products, complex scalars, real trigonometric functions and unitary groups. The later refutation is a separate citation.",
+        "domains": "N and the finite list length range over natural numbers. States have complex coefficients indexed by bit strings, the angles are real, and the local matrices are complex two-by-two matrices.",
+        "evidence": {
+          "audit_sha256": "2d115ba4552b7bac381bd2ca006c1dca7af7c85034c60ae1b6733ac6d9709733",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9f68372a0c028965c89205286793260320045c4bbdc41147d81231844eb55cf"
+        },
+        "nonvacuity": "For every positive qubit count the single-site Z operators, each with identity on every other site, isolate the all-zero bit string and belong to both stabilization settings.",
+        "preparer": "site-publication-5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
+        "reviewer": "site-review-jfKJsQiq005wkvLOgBI70OYD5WEEvLxraaeq6n2HGK8",
+        "source_sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb",
+        "target_digest": "2c8e0d82100fb20294beb80ad209c3a418c676fd10f615973c2f9b3089f324a2"
+      },
       "source": {
         "authors": [
           "Éloi Descamps",
@@ -35,7 +59,7 @@
         "revision": "5f19ba06613ac8ef63faeedfeb0f82f66f27681d",
         "sha256": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c8e0d82100fb20294beb80ad209c3a418c676fd10f615973c2f9b3089f324a2"
     }
   }
