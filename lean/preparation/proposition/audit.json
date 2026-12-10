@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 0 the index type has one element, so the state space is one-dimensional and the local tensor product is the identity. For nonzero ψ one can take φ = ψ.",
+      "clause": "qubit-domain",
+      "conclusion": "The existence clause gives a Pauli-stabilized vector at the same N because both the standard stabilization predicate and local equivalence use that state type.",
+      "definitions": "The complex coefficient functions on bit strings in Fin N → Fin 2 give the computational basis of the N-fold tensor power of the two-dimensional complex space.",
+      "dependencies": "The basis representation and the universal statement use Mathlib finite functions and complex scalars. No imported classification or counterexample is a target premise.",
+      "hypotheses": "The antecedent requires stabilization by the binary set, which supplies a nonzero vector spanning the joint fixed space. The domain permits any bit string index.",
+      "nonvacuity": "For every positive N the all-zero computational basis vector is uniquely fixed by the N site-wise Z operators with identity factors elsewhere.",
+      "quantifiers": "Conjecture 1 covers every qubit count and every state of that count. The two universal binders of wishpool_target_prop precede the stabilization implication.",
+      "scope_and_credit": "Section II sets the tensor-space convention, § IV specializes to d = 2, and § V confirms that Descamps and Dakić meant any number of qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At θ = 0 or π the formula gives Z or −Z independently of φ. Periodicity causes duplicate angle descriptions of the same matrix, which set membership absorbs.",
+      "clause": "binary-operators",
+      "conclusion": "This is the full single-qubit operator set used in the antecedent of Conjecture 1, so its stabilization claim concerns the entire Bloch sphere with identities.",
+      "definitions": "The Bloch components of the Pauli combination are sin θ cos φ, sin θ sin φ and cos θ. The complex matrix identity is included as a separate alternative.",
+      "dependencies": "The construction uses Real.sin and Real.cos cast into ℂ, together with the explicit Pauli matrices in Target.lean. The Pauli Y convention is i times XZ.",
+      "hypotheses": "Every factor in the antecedent is either a binary observable in this parametrization or the identity. The witnesses can choose different angles at every site.",
+      "nonvacuity": "Z occurs at θ = 0 and I₂ is an explicit member. Together they allow site-wise Z stabilizers with identities on the other qubits for every positive N.",
+      "quantifiers": "The angles range over all real pairs as in Eq. (6). Matrix membership uses a pair of angles or the identity, with membership checked separately at each tensor site.",
+      "scope_and_credit": "Eq. (6) in § IV.A and the set in § IV.B.4 are due to Descamps and Dakić. The identity-inclusive XZ-plane restriction is their separate weaker conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local factor set allows ±i as in Eq. (2). A chosen tensor product still has to fix φ with eigenvalue +1, so phases are subject to the global fixed-vector constraint.",
+      "clause": "phased-pauli-set",
+      "conclusion": "A state stabilized by tensor products with these phased factors is precisely a standard Pauli stabilizer state for the purpose of the conjecture.",
+      "definitions": "The matrix alternatives are I₂ and the usual Pauli X, Y and Z, with Y = iXZ. The Lean complex phase set spells out the four elements of Eq. (2).",
+      "dependencies": "The target uses explicit matrices and the four complex scalars. The later citation bridge matches the four Pauli labels while preserving each chosen phase.",
+      "hypotheses": "The Pauli set is used for the candidate φ in the conclusion. Its tensor products must meet the same one-dimensional common +1 eigenspace condition.",
+      "nonvacuity": "The phase 1 makes I₂ and Z available, and tensor products of those factors isolate the all-zero basis vector. The set also contains the negative of each Pauli.",
+      "quantifiers": "Membership asserts the existence of one of the four phases and one of the four matrix choices. The stabilization predicate makes this choice per tensor factor.",
+      "scope_and_credit": "The phased Pauli set is Eq. (2) of Descamps and Dakić and is repeated in Conjecture 1. The fixed upstream declaration supplies the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 all vectors are common fixed vectors. The biconditional can hold then only when the state space is one-dimensional, which for this qubit space occurs at N = 0.",
+      "clause": "joint-fixed-line",
+      "conclusion": "One shared predicate expresses the definition of stabilization on the binary and on the Pauli side. It permits noncommuting operators, consistent with the two conditions in § II.",
+      "definitions": "The tensor operator has matrix entry the product of the local matrix entries in the bit-string basis. The joint fixed space consists of all vectors on the complex line generated by ψ.",
+      "dependencies": "The definition uses matrix-vector action, finite products and complex scalar multiplication from Mathlib. It has no group generation or pairwise commutation requirement.",
+      "hypotheses": "The explicit ψ ≠ 0 condition makes its span a line. The biconditional both fixes ψ under every chosen operator and forces every common fixed vector to be a complex multiple.",
+      "nonvacuity": "For a positive qubit count, one Z on each site with identities on the other sites gives a finite list whose common positive eigenspace is exactly the all-zero line.",
+      "quantifiers": "A finite list length and an indexed family of factors are existential witnesses. Membership is universal over all operator and site indices, and the fixed-space equivalence is universal over test vectors w.",
+      "scope_and_credit": "Descamps and Dakić give the common +1 and uniqueness conditions in § II, pp. 1–2. The target expresses uniqueness up to a complex factor as a fixed-space equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tensor gives the identity at N = 0. For arbitrary N, multiplying φ and ψ by the same nonzero scalar preserves the equality and their stabilized lines.",
+      "clause": "local-unitaries",
+      "conclusion": "The equality maps φ to ψ in the direction written in § IV. Taking the tensor product of the adjoints gives the inverse and makes this an equivalence.",
+      "definitions": "U(2) is the unitary group of complex two-by-two matrices. The computational-basis tensor product acts on φ by matrix-vector multiplication to give ψ.",
+      "dependencies": "The Lean code uses Matrix.unitaryGroup at Fin 2 over ℂ and reuses the same tensor matrix as the stabilization predicate.",
+      "hypotheses": "The local maps must each be unitary. If the two representatives are normalized, scalar phases can be absorbed in the choice of φ on its line.",
+      "nonvacuity": "Identity at each site is a unitary choice and witnesses the relation of any state to itself, including the common binary and Pauli examples.",
+      "quantifiers": "The family of one-site matrices is existential. The unitary membership requirement ranges over every site, and both input and output vectors live on the same N sites.",
+      "scope_and_credit": "Section IV, p. 3, specifies the product U₁ ⊗ ⋯ ⊗ U_N and its action. Permutation gates in the discussion of Clifford groups are outside this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial zero-qubit case is satisfied. The two- and three-qubit analysis in the preprint motivates the conjecture while its universal quantifier covers every finite qubit count.",
+      "clause": "conjecture-direction",
+      "conclusion": "The required conjunction says that φ is Pauli-stabilized and the product of local unitaries sends φ to ψ. Negating this whole universal implication gives the disproof direction.",
+      "definitions": "The binary and Pauli predicates use the same notion of unique stabilization by tensor products, and local equivalence uses the product of one-qubit unitaries.",
+      "dependencies": "The target imports Mathlib and its definitions supply the proposition. The six-qubit TrureTuring result supplies an external citation for a proof PR after source admission.",
+      "hypotheses": "The only mathematical premise of the implication is binary stabilization of ψ. Its definition supplies nonzeroness and the common +1 fixed line.",
+      "nonvacuity": "Unary and larger product states are included by site-wise Z stabilization, and the fixed upstream result records a six-qubit witness meeting the binary antecedent.",
+      "quantifiers": "For each N and each ψ satisfying the antecedent there must exist a φ, which may depend on both N and ψ. The local unitary family may then depend on the pair.",
+      "scope_and_credit": "Descamps and Dakić pose this implication in arXiv:2309.09815v1, § IV.B.4. TrureTuring contributors refute it in the later fixed declaration result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9f68372a0c028965c89205286793260320045c4bbdc41147d81231844eb55cf",
+  "repository": "lean4human/L4H-20261209-225419-9923-DescampsBinaryStabilizerLocalEquivalence",
+  "reviewer_operation": "site-review-jfKJsQiq005wkvLOgBI70OYD5WEEvLxraaeq6n2HGK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six audited clauses cover the complete Conjecture 1 implication on p. 5 and the working definitions on pp. 1–3 of arXiv:2309.09815v1. They match the frozen manuscript and Lean for arbitrary finite qubit count, the two single-site operator sets, a nonzero one-dimensional common +1 eigenspace, and the existence of a standard Pauli stabilizer representative mapped to the given state by local unitaries. The conclusion on p. 6 confirms the unrestricted qubit count. The p. 5 paragraph after Conjecture 1 separately raises the XZ-plane version with identity and a reverse representability question. The XS example on that page concerns general single-site unitaries, while the final sentence on p. 6 invites qudit analogues. Descamps and Dakić are the conjecture authors. The record cites TrureTuring contributors for the later six-qubit refutation.",
+  "source_digest": "d4f4eca19836dfdc3489af42f28cc208292f658b871051ccff6f46fa2f155dbb",
+  "target_id": "proposition"
+}
